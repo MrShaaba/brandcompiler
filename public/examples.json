@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Workshop brand \u00b7 two themes",
+    "description": "Aliases, two theme variants and explicit contrast targets. A low contrast accent remains visible as a design finding.",
+    "input": {
+      "tokens": [
+        {
+          "id": "palette.forest",
+          "type": "color",
+          "value": "#173d3a"
+        },
+        {
+          "id": "palette.lime",
+          "type": "color",
+          "value": "#d9ee8b"
+        },
+        {
+          "id": "surface",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "text",
+          "type": "color",
+          "value": {
+            "$ref": "palette.forest"
+          }
+        },
+        {
+          "id": "accent",
+          "type": "color",
+          "value": {
+            "$ref": "palette.lime"
+          }
+        },
+        {
+          "id": "space.base",
+          "type": "dimension",
+          "value": "8px"
+        },
+        {
+          "id": "radius",
+          "type": "dimension",
+          "value": {
+            "$ref": "space.base"
+          }
+        },
+        {
+          "id": "font.body",
+          "type": "fontFamily",
+          "value": "Arial, sans-serif"
+        },
+        {
+          "id": "opacity",
+          "type": "number",
+          "value": 0.8
+        }
+      ],
+      "themes": {
+        "day": {},
+        "night": {
+          "surface": "#173d3a",
+          "text": "#ffffff"
+        }
+      },
+      "contrastChecks": [
+        {
+          "foreground": "text",
+          "background": "surface",
+          "minimum": 4.5
+        },
+        {
+          "foreground": "accent",
+          "background": "surface",
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "Find a reference cycle",
+    "description": "A palette alias points back to the text token. Compilation stops with the full cycle.",
+    "input": {
+      "tokens": [
+        {
+          "id": "palette.forest",
+          "type": "color",
+          "value": {
+            "$ref": "text"
+          }
+        },
+        {
+          "id": "palette.lime",
+          "type": "color",
+          "value": "#d9ee8b"
+        },
+        {
+          "id": "surface",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "text",
+          "type": "color",
+          "value": {
+            "$ref": "palette.forest"
+          }
+        },
+        {
+          "id": "accent",
+          "type": "color",
+          "value": {
+            "$ref": "palette.lime"
+          }
+        },
+        {
+          "id": "space.base",
+          "type": "dimension",
+          "value": "8px"
+        },
+        {
+          "id": "radius",
+          "type": "dimension",
+          "value": {
+            "$ref": "space.base"
+          }
+        },
+        {
+          "id": "font.body",
+          "type": "fontFamily",
+          "value": "Arial, sans-serif"
+        },
+        {
+          "id": "opacity",
+          "type": "number",
+          "value": 0.8
+        }
+      ],
+      "themes": {
+        "day": {},
+        "night": {
+          "surface": "#173d3a",
+          "text": "#ffffff"
+        }
+      },
+      "contrastChecks": [
+        {
+          "foreground": "text",
+          "background": "surface",
+          "minimum": 4.5
+        },
+        {
+          "foreground": "accent",
+          "background": "surface",
+          "minimum": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "Reject a type mismatch",
+    "description": "A dimension token incorrectly references a color.",
+    "input": {
+      "tokens": [
+        {
+          "id": "palette.forest",
+          "type": "color",
+          "value": "#173d3a"
+        },
+        {
+          "id": "palette.lime",
+          "type": "color",
+          "value": "#d9ee8b"
+        },
+        {
+          "id": "surface",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "text",
+          "type": "color",
+          "value": {
+            "$ref": "palette.forest"
+          }
+        },
+        {
+          "id": "accent",
+          "type": "color",
+          "value": {
+            "$ref": "palette.lime"
+          }
+        },
+        {
+          "id": "space.base",
+          "type": "dimension",
+          "value": "8px"
+        },
+        {
+          "id": "radius",
+          "type": "dimension",
+          "value": {
+            "$ref": "accent"
+          }
+        },
+        {
+          "id": "font.body",
+          "type": "fontFamily",
+          "value": "Arial, sans-serif"
+        },
+        {
+          "id": "opacity",
+          "type": "number",
+          "value": 0.8
+        }
+      ],
+      "themes": {
+        "day": {},
+        "night": {
+          "surface": "#173d3a",
+          "text": "#ffffff"
+        }
+      },
+      "contrastChecks": [
+        {
+          "foreground": "text",
+          "background": "surface",
+          "minimum": 4.5
+        },
+        {
+          "foreground": "accent",
+          "background": "surface",
+          "minimum": 3
+        }
+      ]
+    }
+  }
+]
